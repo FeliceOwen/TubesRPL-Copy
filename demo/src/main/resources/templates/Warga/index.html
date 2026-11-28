@@ -93,12 +93,12 @@
                     background-color: #F5ECD5;
                     color : #626F47;
                     border-radius: 10px;
-                    padding: 10px;
                     gap: 10px;
                     .card-pengumuman {
                         display: flex;
                         flex-direction: column;
-                        gap: 5px;
+                        font-size: 10px;
+                        padding: 10px;
                         h2 {
                             font-weight: bold;
                             margin: 0;
@@ -120,12 +120,12 @@
                         }
                     }
                     img {
-                        width: 50%;
+                        width: 300px;
+                        margin: 0;
                         object-fit: cover;
-                        border-radius: 10px;
+                        border-radius: 0 10px 10px 0;
+                        overflow: hidden;
                     }
-                    
-
                 }
             }
             nav {
@@ -189,14 +189,14 @@
                         <span id="catatan" th:text="${pengumuman.catatan}">Catatan</span><br>
                         <a id="detail-pengumuman" href="detail_pengumuman.html">Lihat Detail</a>
                     </div>
-                   <img class="gambar-pengumuman" th:src="${pengumuman.gambar != null} ? @{'/assets/' + ${pengumuman.gambar}} : @{/assets/gunung_meletus.jpg}" alt="gambar-pengumuman"/>
+                   <img class="gambar-pengumuman" th:src="@{${pengumuman.gambar}!=null} ? @{${laporan.gambar}} : @{/assets/gunung_meletus.jpg}" alt="gambar-pengumuman"/>
             </div>
         </main>
          <nav>
             <a th:href="@{/warga/}">
                 <img th:src=@{/assets/dashboard-green.png} value="dashboard">
             </a>
-            <a th:href="@{/warga/laporansaya}">
+            <a th:href="@{/warga/laporansaya/}">
                 <img th:src=@{/assets/report-black.png} value="laporan">
             </a>
             <a th:href="@{/profil}">

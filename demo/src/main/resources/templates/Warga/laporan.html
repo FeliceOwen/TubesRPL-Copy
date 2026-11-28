@@ -55,7 +55,7 @@
                                 margin: 0;
                                 color: #626F47;
                                 font-weight: bold;
-                                font-size: 30px;
+                                font-size: 25px;
                             }
                             #status-laporan[data-status="Terverifikasi"] {color: green;}
                             #status-laporan[data-status="Menunggu Verifikasi"] {color: yellow;}
@@ -210,19 +210,24 @@
                             <h3>Catatan</h3>
                             <p th:text="${laporan.catatan}">catatan</p>
                         </span>
-                        <div id="pembaruan" class="hidden">
+                        <div id="pembaruan" 
+                             th:if="${not #lists.isEmpty(pembaruanList)}">
                             <h3>Pembaruan</h3>
-                            <div class="log-pembaruan" th:each="pembaruan : ${pembaruanList}">
-                                <p th:text="${waktu-pembaruan}">waktu</p>
-                                <p th:text="${isi-pembaruan}">isi pembaruan</p>
-                            </div>
+                            <ul>
+                                <li th:each="pembaruan : ${pembaruanList}"
+                                    th:if="${pembaruan.id_laporan.id_laporan == laporan.id}">
+
+                                    <p th:text="${pembaruan.tanggal_update} ${pembaruan.jam_update}"></p>
+                                    <p th:text="${pembaruan.detail_update}"></p>
+                                </li>
+                            </ul>    
                         </div>
                         <div id="foto-kejadian">
                             <h3>Foto Kejadian</h3>
                             <img th:src="@{${laporan.gambar}}" alt="gambar-laporan">
                         </div>
                         <div id="action-laporan">
-                            <a id="perbarui-laporan" href="perbarui_laporan.html">Perbarui Laporan</a>
+                            <a id="perbarui-laporan" th:href="@{/warga/laporansaya/perbarui/{id}(id=$laporan.id_laporan})}">Perbarui Laporan</a>
                             <a id="delete-btn" 
                                th:data-id="${laporan.id}" 
                                th:classappend="${laporan.status == 'Terverifikasi'} ? 'disabled-btn' : ''">

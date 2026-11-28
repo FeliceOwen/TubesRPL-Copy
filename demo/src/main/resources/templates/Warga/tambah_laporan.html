@@ -161,10 +161,7 @@
 
             kelurahan.addEventListener("change", function() {
                 updateSekolah();  
-                console.log(this.value);  
-                setNamaWilayah("input[name=nama_kel]", this.value ? this.options[this.selectedIndex].text : "");
-                // const id_kel = document.querySelector("input[name=id_kel]");
-                // id_kel.value = kelurahan.option[this.selectedIndex].text;           
+                setNamaWilayah("input[name=nama_kel]", this.value ? this.options[this.selectedIndex].text : "");         
             });
 
             sekolah.addEventListener("change", function() {

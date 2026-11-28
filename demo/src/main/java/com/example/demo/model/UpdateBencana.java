@@ -36,16 +36,15 @@ public class UpdateBencana {
     @JoinColumn(name="nik", referencedColumnName="nik", nullable = true)
     private Warga nik;
 
-    @ManyToOne
-    @JoinColumn(name="id_status", referencedColumnName="id_status", nullable = false)
-    private StatusLaporan id_status;
+    // @ManyToOne
+    // @JoinColumn(name="id_status", referencedColumnName="id_status", nullable = false)
+    // private StatusLaporan id_status;
 
     @Column(length=300)
     private String detail_update;
     
-    @Lob
-    @Column(columnDefinition = "VARBINARY(MAX)")
-    private byte[] foto_terbaru;
+    @Column(length = 500)
+    private String foto;
 
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate tanggal_update;

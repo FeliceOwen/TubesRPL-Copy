@@ -1,6 +1,5 @@
 package com.example.demo;
 
-import com.example.demo.repo.KelurahanRepository;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,33 +13,34 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.demo.dto.WilayahRequest;
-import com.example.demo.model.LaporanBencana;
-import com.example.demo.model.StatusLaporan;
 import com.example.demo.model.Bencana;
-import com.example.demo.model.Kelurahan;
 import com.example.demo.model.Kecamatan;
+import com.example.demo.model.Kelurahan;
 import com.example.demo.model.KotaKabupaten;
+import com.example.demo.model.LaporanBencana;
 import com.example.demo.model.Provinsi;
 import com.example.demo.model.Sekolah;
+import com.example.demo.model.StatusLaporan;
+import com.example.demo.model.UpdateBencana;
 import com.example.demo.model.Warga;
 import com.example.demo.repo.Bencana.BencanaRepository;
-import com.example.demo.repo.SekolahRepository;
-import com.example.demo.repo.LaporanBencanaRepository;
-import com.example.demo.repo.Pengumuman.PengumumanRepository;
-import com.example.demo.repo.StatusLaporanRepository;
-import com.example.demo.repo.WargaRepository;
-
-import com.example.demo.repo.KelurahanRepository;
 import com.example.demo.repo.KecamatanRepository;
+import com.example.demo.repo.KelurahanRepository;
 import com.example.demo.repo.KotaKabupatenRepository;
+import com.example.demo.repo.LaporanBencanaRepository;
+import com.example.demo.repo.UpdateRepository;
+import com.example.demo.repo.Pengumuman.PengumumanRepository;
 import com.example.demo.repo.ProvinsiRepository;
 import com.example.demo.repo.SekolahRepository;
+import com.example.demo.repo.StatusLaporanRepository;
+import com.example.demo.repo.WargaRepository;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -65,6 +65,9 @@ public class WargaController {
 
     @Autowired
     private LaporanBencanaRepository laporanRepo;
+
+    @Autowired
+    private LaporanBencanaRepository updateRepo;
 
     @Autowired
     private ProvinsiRepository provinsiRepo;
@@ -104,7 +107,7 @@ public class WargaController {
     }
 
     @GetMapping("tambah/")
-    public String tambahLaporan(HttpSession session, Model model) {
+    public String tambahLaporan(Model model) {
         model.addAttribute("laporanBencana", new LaporanBencana());
         model.addAttribute("daftarBencana", bencanaRepo.findAll());
         return "Warga/tambah_laporan";
@@ -171,7 +174,7 @@ public class WargaController {
         laporan.setId_bencana(bencana);
 
         //input id sekolah
-        if (wilayah.getId_sekolah() != null) {
+        if (wilayah.getId_sekolah() != null && !wilayah.getId_sekolah().isBlank()) {
             Sekolah sekolah = sekolahRepo.findById(wilayah.getId_sekolah()).orElseGet(()
                     -> sekolahRepo.save(new Sekolah(wilayah.getId_sekolah(), wilayah.getNama_sekolah(), kel))
             );
@@ -189,7 +192,35 @@ public class WargaController {
     public String tampilkanLaporan(HttpSession session, Model model) {
         String id_pelapor = (String) session.getAttribute("nik");
         model.addAttribute("laporanList", laporanRepo.findLaporanSaya(id_pelapor));
+        model.addAttribute("pembaruanList", updateRepo.findAll());
         return "Warga/laporan";
     }
 
+    @GetMapping("laporansaya/perbarui/{id}") 
+    public String tampilkanPerbarui(Model model){
+        model.addAttribute("perbaruiLaporan", new UpdateBencana());
+        return "Warga/perbarui_laporan";
+    }
+
+    // @PostMapping("laporan/")
+    // public String kirimLaporan(
+    //         @ModelAttribute UpdateBencana update,
+    //         HttpSession session,
+    //         @RequestParam("fotofile") MultipartFile fileFoto) throws IOException {
+
+    //     // input NIK sebagai id pelapor
+    //     String nik = (String) session.getAttribute("nik");
+    //     if (nik == null) {
+    //         session.invalidate();
+    //         return "redirect:/login";
+    //     }
+    //     Warga warga_pelapor = wargaRepo.findById(nik).orElse(null);
+    //     if (warga_pelapor == null) {
+    //         session.invalidate();
+    //         return "redirect:/login";
+    //     }
+    //     update.setNik(warga_pelapor);
+
+    //     return "";
+    }
 }
