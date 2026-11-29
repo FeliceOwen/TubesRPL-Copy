@@ -12,6 +12,8 @@ public interface RekapLaporanBencana {
 
     String getBencana();
 
+    String getIdStatus();
+
     String getStatus();
 
     String getLokasi();

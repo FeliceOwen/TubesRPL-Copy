@@ -200,6 +200,7 @@ public class WargaController {
                                                                     .filter(u -> u.getId_laporan() != null && u.getId_laporan().getId_laporan() != null)
                                                       .collect(Collectors.groupingBy(u -> u.getId_laporan().getId_laporan().trim()));
         model.addAttribute("pembaruanMapByLaporan", pembaruanMapByLaporan);
+        model.addAttribute("statusList", statusRepo.findAll());
         return "Warga/laporan";
     }
 
@@ -258,3 +259,15 @@ public class WargaController {
         updateRepo.save(update);
         return "Warga/konfirmasi_perbarui";
     }
+
+    @GetMapping("hapuslaporan/{id}")
+    public String hapusLaporan(@PathVariable("id") String id_laporan) {
+        LaporanBencana laporan = laporanRepo.findById(id_laporan)
+                                 .orElseThrow(() -> new RuntimeException("User tidak ditemukan"));
+
+        laporan.setStatusHapus(1);
+
+        laporanRepo.save(laporan);
+        return "Warga/konfirmasi_hapus";
+    }
+}

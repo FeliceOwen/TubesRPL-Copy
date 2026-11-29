@@ -30,32 +30,38 @@
                         margin-right: 20px;
                     }
                     .card-laporan {
+                        h3, p {
+                            margin: 0;
+                        }
                         background-color: #F5ECD5;
                         border-radius: 10px;
                         padding: 10px;
                         margin-top : 20px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 5px;
+                        font-size: 10px;
                         #header-laporan {
                             margin: 0;
                             display: flex;
-                            flex-direction: row;
-                            justify-content: space-between;
-                            align-items: center;
+                            flex-direction: column;
+                            #status-laporan[data-status="Terverifikasi"] {color: green;}
+                            #status-laporan[data-status="Menunggu Verifikasi"] {color: orange;}
+                            #status-laporan[data-status="Tidak Terverifikasi"] {color: red;}
+
                             p:nth-child(1) {
                                 margin: 0;
                                 color: #626F47;
                                 font-weight: bold;
                                 font-size: 25px;
                             }
-                            #status-laporan[data-status="Terverifikasi"] {color: green;}
-                            #status-laporan[data-status="Menunggu Verifikasi"] {color: yellow;}
-                            #status-laporan[data-status="Tidak Terverifikasi"] {color: red;}
                         }
                         span#header-laporan ~ span {
                             display: flex;
                             align-items: center;
                             h3 {
                                 margin: 0;
-                                width: 50px;
+                                width: 40px;
                                 margin-right: 50px;
                             }
                         }
@@ -74,14 +80,14 @@
                             display: flex;
                             flex-direction: row;
                             justify-content: center;
-                            margin-top: 20px;
+                            margin-top: 10px;
                             gap: 10px;
-                            #delete-btn {
+                            a.delete-btn {
                                 background: none;
                                 border: none;
-                                margin: 0;
-                                margin-top: 4px;
-                                width: 1px;
+                                img {
+                                    width: 40px;
+                                }
                             }
                             a#perbarui-laporan {
                                 font-weight: bold;
@@ -89,12 +95,12 @@
                                 color : white;
                                 border-radius: 10px;
                                 padding: 10px;
-                                margin-top: 20px;
-                                padding-left: 20px;
-                                padding-right: 20px;
                                 text-decoration: none;
+                                text-align: center;
                                 margin: 0;
-                                width: 10px;
+                                width: 200px;
+                                height: 20px;
+                                font-size: 15px;
                             }
                             .disabled-btn {
                                 pointer-events: none;
@@ -137,9 +143,9 @@
                 position: fixed;
                 top: 40%;
                 margin: 10px;
-                justify-content: center;
                 flex-direction: column;
                 align-items: center;
+                text-align: center;
                 border-radius: 20px;
                 gap: 0;
                 padding: 10px;
@@ -182,11 +188,11 @@
                 <h1>Laporan Saya</h1>
                 <select id="filter-status">
                     <option value="">Filter Status</option>
-                    <!-- to do : harus dari database ga-->
+                    <option th:each="status : ${statusList}" th:text="${status.status_verifikasi}" th:value="${status.id_status}"></option>
                 </select>
 
-                <div class="card" th:each="laporan : ${laporanList}">
-                    <div class="card-laporan ">
+                <div class="card" th:each="laporan : ${laporanList}" th:data-id-status="${laporan.idStatus}">
+                    <div class="card-laporan">
                         <span id="header-laporan">
                             <p id="jenis-laporan" th:text="${laporan.bencana}">Bencana</p>
                             <p id="status-laporan" th:data-status="${laporan.status}" th:text="${laporan.status}">Status</p>
@@ -224,7 +230,7 @@
                         </div>
                         <div id="action-laporan">
                             <a id="perbarui-laporan" th:href="@{/warga/perbarui/{id}(id=${laporan.id})}">Perbarui Laporan</a> 
-                            <a id="delete-btn" 
+                            <a class="delete-btn" 
                                th:data-id="${laporan.id}" 
                                th:classappend="${laporan.status == 'Terverifikasi'} ? 'disabled-btn' : ''">
                                 <img th:src=@{/assets/delete-red.png} alt="delete-btn">
@@ -232,35 +238,37 @@
                         </div>
                         
                     </div>
+                    <div  class="hidden" id="konfirmasi-hapus">
+                        <h2>Konfirmasi Hapus</h2>
+                        <p>Yakin ingin menghapus laporan berikut?</p>
+                        <p>Data yang dihapus tidak dapat dikembalikan.</p>
+
+                        <span id="action-konfirmasi">
+                            <a>Batalkan</a>
+                            <a th:href="@{/warga/hapuslaporan/{id}(id=${laporan.id})}">Hapus</a>
+                        </span>
+                    </div>
                 </div>
             </main>
-      
-        <nav>
-            <a th:href="@{/warga/}">
-                <img th:src=@{/assets/home-black.png} value="dashboard">
-            </a>
-            <a th:href="@{/warga/laporansaya/}">
-                <img th:src=@{/assets/report-green.png} value="laporan">
-            </a>
-            <a th:href="@{/profil}">
-                <img th:src=@{/assets/profile-black.png} value="profil">
-            </a>
-        </nav>
+            
+            <nav>
+                <a th:href="@{/warga/}">
+                    <img th:src=@{/assets/home-black.png} value="dashboard">
+                </a>
+                <a th:href="@{/warga/laporansaya/}">
+                    <img th:src=@{/assets/report-green.png} value="laporan">
+                </a>
+                <a th:href="@{/profil}">
+                    <img th:src=@{/assets/profile-black.png} value="profil">
+                </a>
+            </nav>
+        </div>
     </body>
-        </div>
-        <div  class="hidden" id="konfirmasi-hapus">
-            <h2>Konfirmasi Hapus</h2>
-            <p>Yakin ingin menghapus laporan berikut?</p>
-            <p>Data yang dihapus tidak dapat dikembalikan.</p>
-
-            <span id="action-konfirmasi">
-                <a>Batalkan</a>
-                <a>Hapus</a>
-            </span>
-        </div>
+        
+        
 
         <script >
-            const trash_icon = document.querySelector("#delete-btn");
+            const trash_icon = document.querySelectorAll(".delete-btn");
             const grey = document.querySelector("#grey-filter");
             const konfirmasi = document.querySelector("#konfirmasi-hapus");
             trash_icon.forEach((btn) => {
@@ -280,11 +288,23 @@
                     grey.classList.add("hidden");
                     konfirmasi.classList.add("hidden");
                 });
-
-                button_hapus.addEventListener("click", function() {
-                    // to do : urus hapus laporan
-                });
             }
+
+            const selectFilter = document.querySelector("select#filter-status");
+            const cardLaporan = document.querySelectorAll(".card");
+
+            selectFilter.addEventListener("change", function() {
+                const chosenStatusId = selectFilter.value;
+                cardLaporan.forEach((card)=> {
+                    const cardStatus = card.dataset.idStatus;
+                    if (chosenStatusId=="" || cardStatus==chosenStatusId) {
+                        card.classList.remove("hidden");
+                    } else {
+                        card.classList.add("hidden");
+                    }
+                });
+
+            });
 
         </script>
     </body>

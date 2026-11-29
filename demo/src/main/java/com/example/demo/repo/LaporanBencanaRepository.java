@@ -44,6 +44,7 @@ public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, 
         SELECT
             laporan.id_laporan AS id,
             laporan.id_bencana.nama_bencana AS bencana,
+            laporan.id_status.id_status AS idStatus,
             laporan.id_status.status_verifikasi AS status,
             CONCAT(
                 laporan.id_kel.nama_kel,', ',
