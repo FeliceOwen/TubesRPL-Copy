@@ -7,6 +7,10 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.UUID;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -35,11 +39,11 @@ import com.example.demo.repo.KecamatanRepository;
 import com.example.demo.repo.KelurahanRepository;
 import com.example.demo.repo.KotaKabupatenRepository;
 import com.example.demo.repo.LaporanBencanaRepository;
-import com.example.demo.repo.UpdateRepository;
 import com.example.demo.repo.Pengumuman.PengumumanRepository;
 import com.example.demo.repo.ProvinsiRepository;
 import com.example.demo.repo.SekolahRepository;
 import com.example.demo.repo.StatusLaporanRepository;
+import com.example.demo.repo.UpdateRepository;
 import com.example.demo.repo.WargaRepository;
 
 import jakarta.servlet.http.HttpSession;
@@ -67,7 +71,7 @@ public class WargaController {
     private LaporanBencanaRepository laporanRepo;
 
     @Autowired
-    private LaporanBencanaRepository updateRepo;
+    private UpdateRepository updateRepo;
 
     @Autowired
     private ProvinsiRepository provinsiRepo;
@@ -192,35 +196,66 @@ public class WargaController {
     public String tampilkanLaporan(HttpSession session, Model model) {
         String id_pelapor = (String) session.getAttribute("nik");
         model.addAttribute("laporanList", laporanRepo.findLaporanSaya(id_pelapor));
-        model.addAttribute("pembaruanList", updateRepo.findAll());
+        Map<String, List<UpdateBencana>> pembaruanMapByLaporan = updateRepo.findAll().stream()
+                                                                    .filter(u -> u.getId_laporan() != null && u.getId_laporan().getId_laporan() != null)
+                                                      .collect(Collectors.groupingBy(u -> u.getId_laporan().getId_laporan().trim()));
+        model.addAttribute("pembaruanMapByLaporan", pembaruanMapByLaporan);
         return "Warga/laporan";
     }
 
-    @GetMapping("laporansaya/perbarui/{id}") 
-    public String tampilkanPerbarui(Model model){
+    @GetMapping("perbarui/{id}") 
+    public String tampilkanPerbarui(Model model, @PathVariable("id") String id_laporan){
+         List<UpdateBencana> pembaruanMapByLaporan = updateRepo.findAll().stream()
+                                                                    .filter(u -> u.getId_laporan() != null
+                                                                    && u.getId_laporan().getId_laporan().trim().equals(id_laporan.trim())).toList();
+       
+        model.addAttribute("pembaruanMapByLaporan", pembaruanMapByLaporan);                                                                   
         model.addAttribute("perbaruiLaporan", new UpdateBencana());
+         //laporan berdasarkan id
+        model.addAttribute("laporan", laporanRepo.findLaporanByIdWithLocation(id_laporan));
         return "Warga/perbarui_laporan";
     }
 
-    // @PostMapping("laporan/")
-    // public String kirimLaporan(
-    //         @ModelAttribute UpdateBencana update,
-    //         HttpSession session,
-    //         @RequestParam("fotofile") MultipartFile fileFoto) throws IOException {
+    @PostMapping("tambahperbarui/{id}")
+    public String kirimLaporan(
+            Model model,
+            @ModelAttribute UpdateBencana update,
+            HttpSession session,
+            @PathVariable("id") String id_laporan,
+            @RequestParam("fotofile") MultipartFile fileFoto) throws IOException  {
 
-    //     // input NIK sebagai id pelapor
-    //     String nik = (String) session.getAttribute("nik");
-    //     if (nik == null) {
-    //         session.invalidate();
-    //         return "redirect:/login";
-    //     }
-    //     Warga warga_pelapor = wargaRepo.findById(nik).orElse(null);
-    //     if (warga_pelapor == null) {
-    //         session.invalidate();
-    //         return "redirect:/login";
-    //     }
-    //     update.setNik(warga_pelapor);
+        long id_update = updateRepo.count() + 1;
+        update.setId_update(id_laporan + "-" + id_update);
 
-    //     return "";
+        LaporanBencana laporan = laporanRepo.findById(id_laporan).orElse(null);
+        update.setId_laporan(laporan);
+
+        // input NIK sebagai id pelapor
+        String nik = (String) session.getAttribute("nik");
+        if (nik == null) {
+            session.invalidate();
+            return "redirect:/login";
+        }
+        Warga warga_pelapor = wargaRepo.findById(nik).orElse(null);
+        if (warga_pelapor == null) {
+            session.invalidate();
+            return "redirect:/login";
+        }
+        update.setNik(warga_pelapor);
+
+         // input file foto
+        if (!fileFoto.isEmpty()) {
+            Path uploadPath = Paths.get("images/");
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
+            String nama_foto = UUID.randomUUID().toString() + "_" + fileFoto.getOriginalFilename();
+            Path filePath = uploadPath.resolve(nama_foto);
+            Files.copy(fileFoto.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
+            update.setFoto("/images/" + nama_foto);
+        }
+
+        updateRepo.save(update);
+        return "Warga/konfirmasi_perbarui";
     }
 }

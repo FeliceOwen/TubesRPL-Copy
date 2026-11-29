@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://thymeleaf.org">
     <head>
         <title>Perbarui Laporan</title>
         <meta charset="UTF-8">
@@ -56,7 +56,14 @@
                             width: 100px;
                             margin: 0;
                         }
-                    }                
+                    }     
+                    img {
+                        width: 300px;
+                        margin: 0;
+                        object-fit: cover;
+                        border-radius: 0 10px 10px 0;
+                        overflow: hidden;
+                    }          
                 }
                 form {
                     background-color: #F5ECD5;
@@ -124,53 +131,45 @@
         </header>
         <p>Laporkan kejadian bencana terkini seperti gempa susulan dan kondisi terkini.</p>
         <main>
-            <div class="card-laporan" th:block="laporan : ${laporan}">
+            <div class="card-laporan" th:object="${laporan}">
                 <span id="header-laporan">
-                    <p id="jenis-laporan" th:text="${laporan.bencana}">Bencana</p>
-                    <p id="status-laporan" th:data-status="${laporan.status}" th:text="${laporan.status}">Status</p>
+                    <p id="jenis-laporan" th:text="*{bencana}">Bencana</p>
+                    <p id="status-laporan" th:text="*{status}">Status</p>
                 </span>
                 
                 <span id="lokasi">
                     <h3>Lokasi</h3>
-                    <p th:text="${laporan.lokasi}">lokasi</p>
+                    <p th:text="*{lokasi}">lokasi</p>
                 </span>
                 <span id="tanggal">
                     <h3>Tanggal</h3>
-                    <p th:text="${laporan.tanggal}">tanggal</p>
+                    <p th:text="*{tanggal}">tanggal</p>
                 </span>
                 <span id="jam">
                     <h3>Jam</h3>
-                    <p th:text="${laporan.jam}">jam</p>
+                    <p th:text="*{jam}">jam</p>
                 </span>
                 <span id="catatan">
                     <h3>Catatan</h3>
-                    <p th:text="${laporan.catatan}">catatan</p>
+                    <p th:text="*{catatan}">catatan</p>
                 </span>
                 <div id="pembaruan" 
-                        th:if="${not #lists.isEmpty(pembaruanList) and pembaruan.id_laporan == laporan.id_laporan}">
+                        th:if="${not #lists.isEmpty(pembaruanMapByLaporan)}">
                     <h3>Pembaruan</h3>
                     <ul>
-                        <li th:each="${pembaruan : ${pembaruanList}}">
-                            <p th:text="${pembaruan.tanggal_update} ${pembaruan.jam_update}"></p>
+                        <li th:each="pembaruan : ${pembaruanMapByLaporan}">
+                            <p th:text="|${pembaruan.tanggal_update} ${pembaruan.jam_update}|"></p>
                             <p th:text="${pembaruan.detail_update}"></p>
                         </li>
                     </ul>    
                 </div>
                 <div id="foto-kejadian">
                     <h3>Foto Kejadian</h3>
-                    <img th:src="@{${laporan.gambar}}" alt="gambar-laporan">
-                </div>
-                <div id="action-laporan">
-                    <a id="perbarui-laporan" th:href="@{/warga/laporansaya/perbarui/{id}(id=$laporan.id_laporan})}">Perbarui Laporan</a>
-                    <a id="delete-btn" 
-                        th:data-id="${laporan.id}" 
-                        th:classappend="${laporan.status == 'Terverifikasi'} ? 'disabled-btn' : ''">
-                        <img th:src=@{/assets/delete-red.png} alt="delete-btn">
-                    </a>
+                    <img th:src="@{*{gambar}}" alt="gambar-laporan">
                 </div>
             </div>
 
-            <form method="post" action="@{/warga/laporansaya/perbarui}"  th:object="${perbaruiLaporan}" enctype="multipart/form-data">
+            <form method="post" th:action="@{/warga/tambahperbarui/{id}(id=${laporan.id})}" th:object="${perbaruiLaporan}" enctype="multipart/form-data">
                 <p>Pembaruan</p>
                 <span id="tanggal">
                     <label>Tanggal Kejadian</label>

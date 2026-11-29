@@ -22,7 +22,7 @@ public class Sekolah {
     @Column(length = 20)
     private String id_sekolah;
 
-    @Column(length = 30)
+    @Column(length = 100)
     private String nama_sekolah;
 
     @ManyToOne

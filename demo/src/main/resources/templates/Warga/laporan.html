@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://thymeleaf.org">
     <head>
         <title>Dashboard SiapSiaga</title>
         <meta charset="UTF-8">
@@ -28,17 +28,6 @@
                     h1 {
                         display: inline;
                         margin-right: 20px;
-                    }
-                    a#perbarui-laporan {
-                        font-weight: bold;
-                        background-color: #626F47;
-                        color : white;
-                        border-radius: 10px;
-                        padding: 10px;
-                        margin-top: 20px;
-                        padding-left: 20px;
-                        padding-right: 20px;
-                        text-decoration: none;
                     }
                     .card-laporan {
                         background-color: #F5ECD5;
@@ -95,10 +84,19 @@
                                 width: 1px;
                             }
                             a#perbarui-laporan {
+                                font-weight: bold;
+                                background-color: #626F47;
+                                color : white;
+                                border-radius: 10px;
+                                padding: 10px;
+                                margin-top: 20px;
+                                padding-left: 20px;
+                                padding-right: 20px;
+                                text-decoration: none;
                                 margin: 0;
                                 width: 10px;
                             }
-                            .disable-btn {
+                            .disabled-btn {
                                 pointer-events: none;
                                 filter: grayscale(100%);
                                 cursor: not-allowed;
@@ -187,7 +185,7 @@
                     <!-- to do : harus dari database ga-->
                 </select>
 
-                <div class="card" th:each="laporan : ${laporanList}" th:data-id="${laporan.id}">
+                <div class="card" th:each="laporan : ${laporanList}">
                     <div class="card-laporan ">
                         <span id="header-laporan">
                             <p id="jenis-laporan" th:text="${laporan.bencana}">Bencana</p>
@@ -210,14 +208,12 @@
                             <h3>Catatan</h3>
                             <p th:text="${laporan.catatan}">catatan</p>
                         </span>
-                        <div id="pembaruan" 
-                             th:if="${not #lists.isEmpty(pembaruanList)}">
+                       <div id="pembaruan" 
+                                th:if="${pembaruanMapByLaporan != null and not #lists.isEmpty(pembaruanMapByLaporan[laporan.id?.trim()])}">
                             <h3>Pembaruan</h3>
                             <ul>
-                                <li th:each="pembaruan : ${pembaruanList}"
-                                    th:if="${pembaruan.id_laporan.id_laporan == laporan.id}">
-
-                                    <p th:text="${pembaruan.tanggal_update} ${pembaruan.jam_update}"></p>
+                                <li th:each="pembaruan : ${pembaruanMapByLaporan[laporan.id?.trim()]}">
+                                    <p th:text="|${pembaruan.tanggal_update} ${pembaruan.jam_update}|"></p>
                                     <p th:text="${pembaruan.detail_update}"></p>
                                 </li>
                             </ul>    
@@ -227,7 +223,7 @@
                             <img th:src="@{${laporan.gambar}}" alt="gambar-laporan">
                         </div>
                         <div id="action-laporan">
-                            <a id="perbarui-laporan" th:href="@{/warga/laporansaya/perbarui/{id}(id=$laporan.id_laporan})}">Perbarui Laporan</a>
+                            <a id="perbarui-laporan" th:href="@{/warga/perbarui/{id}(id=${laporan.id})}">Perbarui Laporan</a> 
                             <a id="delete-btn" 
                                th:data-id="${laporan.id}" 
                                th:classappend="${laporan.status == 'Terverifikasi'} ? 'disabled-btn' : ''">
@@ -267,10 +263,12 @@
             const trash_icon = document.querySelector("#delete-btn");
             const grey = document.querySelector("#grey-filter");
             const konfirmasi = document.querySelector("#konfirmasi-hapus");
-            trash_icon.addEventListener("click", function() {
-                grey.classList.remove("hidden");
-                konfirmasi.classList.remove("hidden");
-                action_konfirmasi();
+            trash_icon.forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    if (grey) grey.classList.remove("hidden");
+                    if (konfirmasi) konfirmasi.classList.remove("hidden");
+                    action_konfirmasi();
+                });
             });
 
             function action_konfirmasi() {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://thymeleaf.org">
     <head>
         <title>Konfirmasi Laporan</title>
         <meta charset="UTF-8">
@@ -34,7 +34,7 @@
     </head>
     <body>
         <h1>Laporan Berhasil Diperbarui</h1>
-        <a href="index.html">
+        <a th:href="@{/warga/}">
             Kembali ke Dashboard
         </a>
     </body>

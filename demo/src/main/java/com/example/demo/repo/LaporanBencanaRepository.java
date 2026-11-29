@@ -36,6 +36,28 @@ public interface LaporanBencanaRepository extends JpaRepository<LaporanBencana, 
         FROM
             LaporanBencana AS laporan
         WHERE 
+            laporan.id_laporan = :id_laporan
+    """)
+    RekapLaporanBencana findLaporanByIdWithLocation(@Param("id_laporan") String id_laporan);
+
+    @Query("""
+        SELECT
+            laporan.id_laporan AS id,
+            laporan.id_bencana.nama_bencana AS bencana,
+            laporan.id_status.status_verifikasi AS status,
+            CONCAT(
+                laporan.id_kel.nama_kel,', ',
+                laporan.id_kel.id_kec.nama_kec,', ',
+                laporan.id_kel.id_kec.id_kota_kab.nama_kota_kab,', ',
+                laporan.id_kel.id_kec.id_kota_kab.id_provinsi.nama_provinsi
+            ) AS lokasi,
+            laporan.tanggalKejadian AS tanggal,
+            laporan.jamKejadian AS jam,
+            laporan.catatan AS catatan,
+            laporan.foto AS gambar
+        FROM
+            LaporanBencana AS laporan
+        WHERE 
             laporan.id_warga.nik = :id_warga
         AND
             laporan.statusHapus=0
