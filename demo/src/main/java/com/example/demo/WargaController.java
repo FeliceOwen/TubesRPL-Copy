@@ -258,4 +258,3 @@ public class WargaController {
         updateRepo.save(update);
         return "Warga/konfirmasi_perbarui";
     }
-}

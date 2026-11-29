@@ -55,19 +55,36 @@
             object-fit: contain;
         }
 
+        .update-judul {
+            color: black;
+            font-size: 18px;
+            font-weight: 800;
+            margin: 8px 0 -8px;
+        }
+
+        /* Layout utama 2 kolom: Kiri (Detail + Update) & Kanan (Penanganan) */
         .container {
-            background-color: #F5ECD5;
-            border-radius: 10px;
-            padding: 28px 32px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 32px;
+            gap: 28px;
         }
 
-        /* Bagian kiri */
-        .detail {
+        /* Pembungkus kotak kiri */
+        .kolom-kiri {
             flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Masing-masing kotak punya background krem terpisah */
+        .detail,
+        .update {
+            background-color: #F5ECD5;
+            border-radius: 10px;
+            padding: 28px 32px;
+            width: 100%;
         }
 
         .judul {
@@ -125,6 +142,9 @@
         .penanganan {
             width: 440px;
             max-width: 100%;
+            background-color: #F5ECD5;
+            border-radius: 10px;
+            padding: 28px 32px;
             display: flex;
             flex-direction: column;
         }
@@ -216,6 +236,10 @@
             margin-bottom: 12px;
         }
 
+        .log:last-child {
+            margin-bottom: 0;
+        }
+
         .log-info {
             display: grid;
             grid-template-columns: 135px 1fr;
@@ -262,6 +286,7 @@
                 flex-direction: column;
             }
 
+            .kolom-kiri,
             .penanganan {
                 width: 100%;
             }
@@ -293,50 +318,86 @@
 
         <div class="container">
 
-            <!-- Bagian Kiri -->
-            <section class="detail">
+            <!-- Kolom Kiri: Berisi 2 Kotak Terpisah (Detail & Pembaruan) -->
+            <div class="kolom-kiri">
 
-                <h2 class="judul" th:text="${laporan.id_bencana?.nama_bencana ?: '-'}">-</h2>
+                <!-- Kotak 1: Detail Bencana -->
+                <section class="detail">
 
-                <div class="informasi">
-                    <div class="label">Jenis Bencana</div>
-                    <div th:text="${laporan.id_bencana?.nama_bencana ?: '-'}">-</div>
+                    <h2 class="judul" th:text="${laporan.id_bencana?.nama_bencana ?: '-'}">-</h2>
 
-                    <div class="label">Tanggal Kejadian</div>
-                    <div th:text="${laporan.tanggalKejadian != null ? #temporals.format(laporan.tanggalKejadian, 'dd MMMM yyyy') : '-'}">-</div>
+                    <div class="informasi">
+                        <div class="label">Jenis Bencana</div>
+                        <div th:text="${laporan.id_bencana?.nama_bencana ?: '-'}">-</div>
 
-                    <div class="label">Waktu Kejadian</div>
-                    <div th:text="${laporan.jamKejadian != null ? #temporals.format(laporan.jamKejadian, 'HH.mm') : '-'}">-</div>
+                        <div class="label">Tanggal Kejadian</div>
+                        <div th:text="${laporan.tanggalKejadian != null ? #temporals.format(laporan.tanggalKejadian, 'dd MMMM yyyy') : '-'}">-</div>
 
-                    <div style="height: 8px;"></div>
-                    <div style="height: 8px;"></div>
+                        <div class="label">Waktu Kejadian</div>
+                        <div th:text="${laporan.jamKejadian != null ? #temporals.format(laporan.jamKejadian, 'HH.mm') : '-'}">-</div>
 
-                    <div class="label">Lokasi</div>
-                    <div th:text="${laporan.id_kel != null ? laporan.id_kel.nama_kel + ', ' + laporan.id_kel.id_kec?.nama_kec + ', ' + laporan.id_kel.id_kec?.id_kota_kab?.nama_kota_kab + ', ' + laporan.id_kel.id_kec?.id_kota_kab?.id_provinsi?.nama_provinsi : '-'}">-</div>
+                        <div style="height: 8px;"></div>
+                        <div style="height: 8px;"></div>
 
-                    <div class="label">Sekolah</div>
-                    <div th:text="${laporan.id_sekolah?.nama_sekolah ?: '-'}">-</div>
+                        <div class="label">Lokasi</div>
+                        <div th:text="${laporan.id_kel != null ? laporan.id_kel.nama_kel + ', ' + laporan.id_kel.id_kec?.nama_kec + ', ' + laporan.id_kel.id_kec?.id_kota_kab?.nama_kota_kab + ', ' + laporan.id_kel.id_kec?.id_kota_kab?.id_provinsi?.nama_provinsi : '-'}">-</div>
 
-                    <div class="label">Catatan / Detail</div>
-                    <div th:text="${laporan.catatan ?: '-'}">-</div>
+                        <div class="label">Sekolah</div>
+                        <div th:text="${laporan.id_sekolah?.nama_sekolah ?: '-'}">-</div>
 
-                    <div class="label">Status Saat Ini</div>
-                    <div id="statusSaatIni" style="font-weight: 700; color: #626F47;" 
-                        th:attr="data-initial-text=${laporan.id_status?.status_verifikasi ?: '-'}"
-                        th:text="${laporan.id_status?.status_verifikasi ?: '-'}">-</div>
-                </div>
+                        <div class="label">Catatan / Detail</div>
+                        <div th:text="${laporan.catatan ?: '-'}">-</div>
 
-                <div class="foto">
-                    <p>Foto Kejadian</p>
-                    <img th:if="${laporan.foto != null}" 
-                         th:src="@{/laporan/foto/{id}(id=${laporan.id_laporan})}"
-                         alt="Foto Kejadian">
-                    <div th:if="${laporan.foto == null}" class="empty-img-box">
-                        Tidak ada foto
+                        <div class="label">Status Saat Ini</div>
+                        <div id="statusSaatIni" style="font-weight: 700; color: #626F47;" 
+                             th:attr="data-initial-text=${laporan.id_status?.status_verifikasi ?: '-'}"
+                             th:text="${laporan.id_status?.status_verifikasi ?: '-'}">-</div>
                     </div>
-                </div>
 
-            </section>
+                    <div class="foto">
+                        <p>Foto Kejadian</p>
+                        <img th:if="${laporan.foto != null}" 
+                             th:src="@{/laporan/foto/{id}(id=${laporan.id_laporan})}"
+                             alt="Foto Kejadian">
+                        <div th:if="${laporan.foto == null}" class="empty-img-box">
+                            Tidak ada foto
+                        </div>
+                    </div>
+
+                </section>
+
+                <h3 class="update-judul">Pembaruan</h3>
+
+                <!-- Kotak 2: Pembaruan -->
+                <section class="update">
+
+                    <div class="informasi">
+                        <div class="label">Tanggal Kejadian</div>
+                        <div th:text="${laporan.tanggalKejadian != null ? #temporals.format(laporan.tanggalKejadian, 'dd MMMM yyyy') : '-'}">-</div>
+
+                        <div class="label">Waktu Kejadian</div>
+                        <div th:text="${laporan.jamKejadian != null ? #temporals.format(laporan.jamKejadian, 'HH.mm') : '-'}">-</div>
+
+                        <div style="height: 8px;"></div>
+                        <div style="height: 8px;"></div>
+
+                        <div class="label">Catatan / Detail</div>
+                        <div th:text="${laporan.catatan ?: '-'}">-</div>
+                    </div>
+
+                    <div class="foto">
+                        <p>Foto Kejadian</p>
+                        <img th:if="${laporan.foto != null}" 
+                             th:src="@{/laporan/foto/{id}(id=${laporan.id_laporan})}"
+                             alt="Foto Kejadian">
+                        <div th:if="${laporan.foto == null}" class="empty-img-box">
+                            Tidak ada foto
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
 
             <!-- Bagian Kanan -->
             <section class="penanganan">
