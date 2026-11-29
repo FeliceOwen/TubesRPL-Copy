@@ -7,4 +7,5 @@ import java.util.List;
 
 @Repository
 public interface WargaRepository extends JpaRepository<Warga, String> {
+        List<Warga> findByStatusHapusFalse();
 }

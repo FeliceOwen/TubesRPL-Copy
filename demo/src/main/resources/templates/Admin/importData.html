@@ -27,11 +27,14 @@
             flex-direction: column;
         }
 
-        /* Header */
         header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
             background-color: #626F47;
-            padding: 25px 40px;
             width: 100%;
+            padding: 25px 40px;
+            display: block;
         }
 
         header h1 {
@@ -48,6 +51,7 @@
             max-width: 1200px;
             margin: 0 auto;
             width: 100%;
+            padding-bottom: 110px;
         }
 
         .top-bar {
@@ -112,7 +116,6 @@
             background-color: #4F5A39;
         }
 
-        /* Navbar bawah */
         nav.bottom-nav {
             background-color: #F5ECD5;
             border-top: 1px solid #e0d7c3;
@@ -120,6 +123,12 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
+
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
         }
 
         .nav-item {

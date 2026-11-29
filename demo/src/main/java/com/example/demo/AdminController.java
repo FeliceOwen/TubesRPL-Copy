@@ -82,24 +82,25 @@ public class AdminController {
 
     @GetMapping("/admin/data-petugas")
     public String adminDataPetugas(Model model) {
-        List<Petugas> daftarPetugas = petugasRepository.findAll();
+        List<Petugas> daftarPetugas = petugasRepository.findByStatusHapusFalse();
         model.addAttribute("daftarPetugas", daftarPetugas);
         return "Admin/dataPetugas";
     }
 
     @GetMapping("/admin/data-warga")
     public String dataWarga(Model model) {
-        List<Warga> daftarWarga = wargaRepository.findAll();
-
+        List<Warga> daftarWarga = wargaRepository.findByStatusHapusFalse();
         model.addAttribute("daftarWarga", daftarWarga);
-
         return "Admin/dataWarga";
     }
+
     @PostMapping("/admin/data-warga/hapus/{nik}")
     public String hapusWarga(@PathVariable String nik) {
-
-        wargaRepository.deleteById(nik);
-
+        Warga warga = wargaRepository.findById(nik).orElse(null);
+        if (warga != null) {
+            warga.setStatusHapus(true);
+            wargaRepository.save(warga);
+        }
         return "redirect:/admin/data-warga";
     }
 
@@ -165,9 +166,11 @@ public class AdminController {
 
     @PostMapping("/admin/data-petugas/hapus/{nik}")
     public String hapusPetugas(@PathVariable String nik) {
-
-        petugasRepository.deleteById(nik);
-
+        Petugas petugas = petugasRepository.findById(nik).orElse(null);
+        if (petugas != null) {
+            petugas.setStatusHapus(true);
+            petugasRepository.save(petugas);
+        }
         return "redirect:/admin/data-petugas";
     }
 

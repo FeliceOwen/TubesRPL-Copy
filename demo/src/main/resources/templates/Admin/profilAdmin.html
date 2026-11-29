@@ -25,6 +25,9 @@
             }
 
             header {
+                position: sticky;
+                top: 0;
+                z-index: 1000;
                 background-color: #626F47;
                 width: 100%;
                 padding: 25px 40px;
@@ -97,13 +100,19 @@
                 text-decoration: none;
             }
 
-           nav.bottom-nav {
-            background-color: #F5ECD5;
-            border-top: 1px solid #e0d7c3;
-            padding: 15px 0;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
+            nav.bottom-nav {
+                background-color: #F5ECD5;
+                border-top: 1px solid #e0d7c3;
+                padding: 15px 0;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                z-index: 1000;
             }
 
             .nav-item {

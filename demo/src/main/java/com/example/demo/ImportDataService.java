@@ -85,7 +85,7 @@ public class ImportDataService {
 
                 if (petugas) {
                     petugasRepo.save(new Petugas(data.get("nik"), data.get("nama_lengkap"),
-                            data.get("kota_kerja"), data.get("password")));
+                            data.get("kota_kerja"), data.get("password"), false));
                 } else {
                     adminRepo.save(new Admin(data.get("nik"), data.get("nama_lengkap"),
                             data.get("password")));

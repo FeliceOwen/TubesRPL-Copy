@@ -29,4 +29,7 @@ public class Petugas {
 
     @Column(nullable = false, length = 10)
     private String password;
+
+    @Column(name = "status_hapus", nullable = false)
+    private boolean statusHapus = false;
 }

@@ -17,6 +17,9 @@ public class Warga {
     @Column(nullable = false, length = 10)
     private String password;
 
+    @Column(name = "status_hapus", nullable = false)
+    private boolean statusHapus = false;
+
      public Warga() {
     }
 
@@ -43,5 +46,13 @@ public class Warga {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public boolean isStatusHapus() {
+    return statusHapus;
+    }
+
+    public void setStatusHapus(boolean statusHapus) {
+        this.statusHapus = statusHapus;
     }
 }

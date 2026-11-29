@@ -158,7 +158,6 @@ public class PageController {
                 pengumumanRepository.pengumumanAktif();
 
         model.addAttribute("daftarPengumuman", daftarPengumuman);
-
         model.addAttribute("nik", session.getAttribute("nik"));
         model.addAttribute("nama", session.getAttribute("nama"));
 
