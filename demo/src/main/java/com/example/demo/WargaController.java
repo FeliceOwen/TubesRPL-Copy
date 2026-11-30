@@ -6,11 +6,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
-import java.util.UUID;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.stream.Collectors;
-
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -29,6 +28,7 @@ import com.example.demo.model.Kecamatan;
 import com.example.demo.model.Kelurahan;
 import com.example.demo.model.KotaKabupaten;
 import com.example.demo.model.LaporanBencana;
+import com.example.demo.model.LogPenanganan;
 import com.example.demo.model.Provinsi;
 import com.example.demo.model.Sekolah;
 import com.example.demo.model.StatusLaporan;
@@ -39,6 +39,7 @@ import com.example.demo.repo.KecamatanRepository;
 import com.example.demo.repo.KelurahanRepository;
 import com.example.demo.repo.KotaKabupatenRepository;
 import com.example.demo.repo.LaporanBencanaRepository;
+import com.example.demo.repo.LogPenangananRepository;
 import com.example.demo.repo.Pengumuman.PengumumanRepository;
 import com.example.demo.repo.ProvinsiRepository;
 import com.example.demo.repo.SekolahRepository;
@@ -46,6 +47,8 @@ import com.example.demo.repo.StatusLaporanRepository;
 import com.example.demo.repo.UpdateRepository;
 import com.example.demo.repo.WargaRepository;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.servlet.http.HttpSession;
 
 @Controller
@@ -88,8 +91,9 @@ public class WargaController {
     @Autowired
     private SekolahRepository sekolahRepo;
 
-    // @Autowired
-    // private KelurahanRepository kelurahanRepo;
+    @Autowired
+    private LogPenangananRepository logRepo;
+
     private final String UPLOAD_DIR = "uploads/";
 
     WargaController(KelurahanRepository kelurahanRepository) {
@@ -269,5 +273,21 @@ public class WargaController {
 
         laporanRepo.save(laporan);
         return "Warga/konfirmasi_hapus";
+    }
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    @GetMapping("detailpengumuman/{idLaporan}/{idPengumuman}")
+    public String detailBencana(@PathVariable("id_pengumuman") String idPengumuman, 
+                                @PathVariable("id_laporan") String idLaporan,
+                                Model model) {
+        model.addAttribute("pengumuman", pengumumanRepo.findDetailPengumuman(idPengumuman));
+
+        //masukkan log penanganan
+        List<LogPenanganan> penanganan = logRepo.findByIdLaporan(idLaporan);
+        model.addAttribute("penanganan", penanganan);
+
+        return "Warga/detail_pengumuman";
     }
 }

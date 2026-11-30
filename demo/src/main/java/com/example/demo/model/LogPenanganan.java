@@ -38,7 +38,6 @@ public class LogPenanganan {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate tanggal_penanganan;
 
-    @Lob
-    @Column(columnDefinition = "VARBINARY(MAX)")
-    private byte[] foto_penanganan;
+    @Column(length=500)
+    private String foto_penanganan;
 }
