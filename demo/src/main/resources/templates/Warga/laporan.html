@@ -4,114 +4,97 @@
         <title>Dashboard SiapSiaga</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/Warga/CSS_Admin/style.css}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
         <style>
-            .hidden {
-                display: none !important;
+            h1 {
+                display: inline;
+                margin-right: 20px;
             }
-            header {
-                background-color: #626F47;
-                color: #F5ECD5;
-                margin : 0;
-                padding : 10px;            
-                font-weight: bold;
-                font-size: 40px;
-                position: sticky;
-            }
-            body {
-                font-family: 'Inter', sans-serif;
-                margin : 0;
-                main {
-                    margin: 20px;
-                    h1 {
-                        display: inline;
-                        margin-right: 20px;
-                    }
-                    .card-laporan {
-                        h3, p {
-                            margin: 0;
-                        }
-                        background-color: #F5ECD5;
-                        border-radius: 10px;
-                        padding: 10px;
-                        margin-top : 20px;
-                        display: flex;
-                        flex-direction: column;
-                        gap: 5px;
-                        font-size: 10px;
-                        #header-laporan {
-                            margin: 0;
-                            display: flex;
-                            flex-direction: column;
-                            #status-laporan[data-status="Terverifikasi"] {color: green;}
-                            #status-laporan[data-status="Menunggu Verifikasi"] {color: orange;}
-                            #status-laporan[data-status="Tidak Terverifikasi"] {color: red;}
+            .card-laporan {
+                h3, p {
+                    margin: 0;
+                }
+                background-color: #F5ECD5;
+                border-radius: 10px;
+                padding: 10px;
+                margin-top : 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                font-size: 10px;
+                #header-laporan {
+                    margin: 0;
+                    display: flex;
+                    flex-direction: column;
+                    #status-laporan[data-status="Terverifikasi"] {color: green;}
+                    #status-laporan[data-status="Menunggu Verifikasi"] {color: orange;}
+                    #status-laporan[data-status="Tidak Terverifikasi"] {color: red;}
 
-                            p:nth-child(1) {
-                                margin: 0;
-                                color: #626F47;
-                                font-weight: bold;
-                                font-size: 25px;
-                            }
-                        }
-                        span#header-laporan ~ span {
-                            display: flex;
-                            align-items: center;
-                            h3 {
-                                margin: 0;
-                                width: 40px;
-                                margin-right: 50px;
-                            }
-                        }
-                        img {
-                            width: 150px;
-                        }
-                        .log-pembaruan {
-                            display: flex;
-                            align-items: center;
-                            p:nth-child(1) {
-                                width: 100px;
-                                margin: 0;
-                            }
-                        }
-                        div#action-laporan {
-                            display: flex;
-                            flex-direction: row;
-                            justify-content: center;
-                            margin-top: 10px;
-                            gap: 10px;
-                            a.delete-btn {
-                                background: none;
-                                border: none;
-                                img {
-                                    width: 40px;
-                                }
-                            }
-                            a#perbarui-laporan {
-                                font-weight: bold;
-                                background-color: #626F47;
-                                color : white;
-                                border-radius: 10px;
-                                padding: 10px;
-                                text-decoration: none;
-                                text-align: center;
-                                margin: 0;
-                                width: 200px;
-                                height: 20px;
-                                font-size: 15px;
-                            }
-                            .disabled-btn {
-                                pointer-events: none;
-                                filter: grayscale(100%);
-                                cursor: not-allowed;
-                            }
-                        }
-                        
+                    p:nth-child(1) {
+                        margin: 0;
+                        color: #626F47;
+                        font-weight: bold;
+                        font-size: 25px;
                     }
                 }
+                span#header-laporan ~ span {
+                    display: flex;
+                    align-items: center;
+                    h3 {
+                        margin: 0;
+                        width: 40px;
+                        margin-right: 50px;
+                    }
+                }
+                img {
+                    width: 150px;
+                }
+                .log-pembaruan {
+                    display: flex;
+                    align-items: center;
+                    p:nth-child(1) {
+                        width: 100px;
+                        margin: 0;
+                    }
+                }
+                div#action-laporan {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                    margin-top: 10px;
+                    gap: 10px;
+                    a.delete-btn {
+                        background: none;
+                        border: none;
+                        img {
+                            width: 40px;
+                        }
+                    }
+                    a#perbarui-laporan {
+                        font-weight: bold;
+                        background-color: #626F47;
+                        color : white;
+                        border-radius: 10px;
+                        padding: 10px;
+                        text-decoration: none;
+                        text-align: center;
+                        margin: 0;
+                        width: 200px;
+                        height: 20px;
+                        font-size: 15px;
+                    }
+                    .disabled-btn {
+                        pointer-events: none;
+                        filter: grayscale(100%);
+                        cursor: not-allowed;
+                    }
+                }
+                
             }
+            
             
             nav {
                 background-color: #F5ECD5;
@@ -183,7 +166,7 @@
     <body>
         <div id="grey-filter" class="hidden"></div>
         <div id="page">
-            <header>SiapSiaga</header>
+            <header class="judul-aplikasi">SiapSiaga</header>
             <main>
                 <h1>Laporan Saya</h1>
                 <select id="filter-status">
