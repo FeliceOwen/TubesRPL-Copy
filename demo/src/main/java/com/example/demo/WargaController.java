@@ -47,8 +47,6 @@ import com.example.demo.repo.StatusLaporanRepository;
 import com.example.demo.repo.UpdateRepository;
 import com.example.demo.repo.WargaRepository;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import jakarta.servlet.http.HttpSession;
 
 @Controller
@@ -275,12 +273,9 @@ public class WargaController {
         return "Warga/konfirmasi_hapus";
     }
 
-    @PersistenceContext
-    private EntityManager entityManager;
-
     @GetMapping("detailpengumuman/{idLaporan}/{idPengumuman}")
-    public String detailBencana(@PathVariable("id_pengumuman") String idPengumuman, 
-                                @PathVariable("id_laporan") String idLaporan,
+    public String detailBencana(@PathVariable("idPengumuman") String idPengumuman, 
+                                @PathVariable("idLaporan") String idLaporan,
                                 Model model) {
         model.addAttribute("pengumuman", pengumumanRepo.findDetailPengumuman(idPengumuman));
 

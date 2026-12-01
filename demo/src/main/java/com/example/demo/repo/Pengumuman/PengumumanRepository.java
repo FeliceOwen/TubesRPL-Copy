@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
 import com.example.demo.model.Pengumuman;
 
 @Repository 
@@ -13,14 +14,14 @@ public interface PengumumanRepository extends JpaRepository<Pengumuman, String> 
             SELECT
                 bencana.nama_bencana AS bencana,
                 provinsi.nama_provinsi AS provinsi,
-                kota_kabupaten.nama_kota_kab,
-                pengumuman.detail_lokasi,
-                laporan.tanggalKejadian AS tanggal,
-                laporan.jamKejadian AS jam,
+                kota_kabupaten.nama_kota_kab AS kota_kab,
+                pengumuman.detail_lokasi AS lokasi,
+                CONVERT(VARCHAR(10), laporan.tanggal_kejadian, 23) AS tanggal,
+                CONVERT(VARCHAR(5), laporan.jam_kejadian, 108) AS jam,
                 laporan.foto AS foto,
                 pengumuman.isi_pengumuman AS catatan,
-                pengumuman.id_pengumuman,
-                laporan.id_laporan
+                pengumuman.id_pengumuman AS idPengumuman,
+                laporan.id_laporan AS idLaporan
             FROM 
                 pengumuman
            JOIN 
@@ -43,6 +44,7 @@ public interface PengumumanRepository extends JpaRepository<Pengumuman, String> 
     @Query (value = """
             SELECT 
                 pengumuman.id_pengumuman AS idPengumuman,
+                laporan.id_laporan AS idLaporan,
                 bencana.nama_bencana AS jenis,
                 CONCAT_WS(', ', kelurahan.nama_kel, kecamatan.nama_kec, kota_kabupaten.nama_kota_kab, provinsi.nama_provinsi) AS lokasi,
                 CONVERT(VARCHAR(10), laporan.tanggal_kejadian, 23) AS tanggal,

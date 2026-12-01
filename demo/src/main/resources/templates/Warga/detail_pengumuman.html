@@ -48,6 +48,11 @@
                     gap: 30px;
                     #nama-lokasi {
                         margin-top: 15px;
+                        display: flex;
+                        flex-direction: column;
+                        span {
+                            margin-bottom: 25px;
+                        }
                     }
 
                 }
@@ -57,6 +62,11 @@
                     gap: 30px;
                     #isi-waktu {
                         margin-top: 20px;
+                        display: flex;
+                        flex-direction: column;
+                        span {
+                            margin-bottom: 25px;
+                        }
                     }
 
                 }
@@ -66,16 +76,22 @@
             .log {
                margin: 20px; 
                .card-log {
-                background-color: #626F47;
-                color: white;
-                padding: 10px;
-                border-radius: 10px;
-                display: flex;
-                flex-direction: row;
-                #isi-log {
-                    margin-top: 20px;
-                    margin-left: 50px;
-                }
+                    background-color: #626F47;
+                    color: white;
+                    padding: 10px;
+                    border-radius: 10px;
+                    display: flex;
+                    flex-direction: row;
+                    margin-bottom: 15px;
+                    #isi-log {
+                        margin-top: 20px;
+                        margin-left: 50px;
+                        display: flex;
+                        flex-direction: column;
+                        span {
+                            margin-bottom: 25px;
+                        }
+                    }
                }
             }
             
@@ -84,7 +100,7 @@
     <body>
         <header>
             <a th:href="@{/warga/}">
-                <img th:src="${/assets/back-black.png}" value="back">
+                <img th:src=@{/assets/back-black.png} value="back">
             </a>
             <h1>Detail Pengumuman</h1>
         </header>
@@ -100,7 +116,7 @@
                     </div>
                     <div id="nama-lokasi">
                         <span th:text="${pengumuman.provinsi}"></span>
-                        <span th:text="${pengumuman.kotakabupaten}"></span>
+                        <span th:text="${pengumuman.kota_kab}"></span>
                         <span th:text="${pengumuman.lokasi}"></span>
                     </div>
                 </div>
@@ -137,7 +153,7 @@
                         <h3>Tanggal</h3>
                         <h3>Aktivitas</h3>
                         <h3>Foto Penanganan</h3>
-                        <img th:src="@{${log.gambar}}" alt="gambar-log">
+                        <img th:src="@{${log.foto_penanganan}}" alt="gambar-log">
                     </div>
                     <div id="isi-log">
                         <span th:text="${log.jumlah_personel}"></span>
